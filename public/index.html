@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Polls · Ballot</title>
+<meta name="description" content="Browse active polls, cast your vote and watch live results.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f766e'/%3E%3Cpath d='M9 16.5l5 5 9-10' stroke='white' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+<header class="site-header" id="site-header"></header>
+<main class="container page">
+  <div class="page-head">
+    <div>
+      <h1>Polls</h1>
+      <p>Vote in active polls and follow results as they update.</p>
+    </div>
+  </div>
+  <div class="toolbar">
+    <div class="tabs" role="tablist" aria-label="Filter polls">
+      <button class="tab" role="tab" data-status="active" aria-selected="true" type="button">Active</button>
+      <button class="tab" role="tab" data-status="closed" aria-selected="false" type="button">Closed</button>
+      <button class="tab" role="tab" data-status="all" aria-selected="false" type="button">All</button>
+    </div>
+    <input class="input search" id="search" type="search" placeholder="Search polls" aria-label="Search polls" maxlength="80">
+  </div>
+  <div id="list" class="poll-grid" aria-live="polite"></div>
+</main>
+<footer class="site-footer"><div class="container"><span>Ballot &middot; Online Voting &amp; Polling Platform</span><span>One account, one vote per poll.</span></div></footer>
+<div id="toasts" class="toasts" aria-live="polite"></div>
+<script src="/js/api.js"></script>
+<script src="/js/home.js"></script>
+</body>
+</html>

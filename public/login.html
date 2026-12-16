@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign in · Ballot</title>
+<meta name="description" content="Sign in to vote in polls.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f766e'/%3E%3Cpath d='M9 16.5l5 5 9-10' stroke='white' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+<header class="site-header" id="site-header"></header>
+<main class="container page">
+  <div class="auth-wrap">
+    <h1>Welcome back</h1>
+    <p class="muted">Sign in to vote and manage your participation.</p>
+    <form class="card" id="form" novalidate>
+      <div class="form-error" id="form-error" role="alert" hidden></div>
+      <div class="field" data-field="email">
+        <label class="lbl" for="email">Email</label>
+        <input class="input" id="email" name="email" type="email" autocomplete="email" required maxlength="120">
+        <div class="err"></div>
+      </div>
+      <div class="field" data-field="password">
+        <label class="lbl" for="password">Password</label>
+        <input class="input" id="password" name="password" type="password" autocomplete="current-password" required maxlength="72">
+        <div class="err"></div>
+      </div>
+      <button class="btn btn-block" type="submit" id="submit">Sign in</button>
+      <p class="auth-foot">New here? <a href="/register.html" id="alt-link">Create an account</a></p>
+    </form>
+  </div>
+</main>
+<footer class="site-footer"><div class="container"><span>Ballot &middot; Online Voting &amp; Polling Platform</span><span>One account, one vote per poll.</span></div></footer>
+<div id="toasts" class="toasts" aria-live="polite"></div>
+<script src="/js/api.js"></script>
+<script src="/js/auth.js"></script>
+</body>
+</html>

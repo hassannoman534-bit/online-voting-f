@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashboard · Ballot</title>
+<meta name="description" content="Manage polls and view participation statistics.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f766e'/%3E%3Cpath d='M9 16.5l5 5 9-10' stroke='white' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+<header class="site-header" id="site-header"></header>
+<main class="container page">
+  <div class="page-head">
+    <div>
+      <h1>Admin dashboard</h1>
+      <p>Create and manage polls, and monitor participation.</p>
+    </div>
+    <button class="btn" id="new-poll" type="button">New poll</button>
+  </div>
+
+  <div id="gate" class="notice warn" hidden></div>
+  <div id="dash" hidden>
+    <section class="stats" id="stats" aria-label="Summary"></section>
+
+    <div class="two-col">
+      <section class="card" aria-labelledby="chart-h">
+        <div class="card-title"><h2 id="chart-h">Votes per day</h2><span class="muted small">Last 14 days</span></div>
+        <div id="chart"></div>
+      </section>
+      <section class="card" aria-labelledby="part-h">
+        <div class="card-title"><h2 id="part-h">Participation</h2><span class="muted small">% of registered users</span></div>
+        <div id="participation" class="part-list"></div>
+      </section>
+    </div>
+
+    <section class="card" aria-labelledby="polls-h">
+      <div class="card-title"><h2 id="polls-h">Manage polls</h2></div>
+      <div class="table-wrap" id="table"></div>
+    </section>
+  </div>
+</main>
+
+<dialog id="poll-dialog" aria-labelledby="dlg-title">
+  <form id="poll-form" novalidate method="dialog">
+    <div class="dlg-body">
+      <h2 id="dlg-title">New poll</h2>
+      <div class="form-error" id="poll-error" role="alert" hidden></div>
+      <div class="field" data-field="question">
+        <label class="lbl" for="p-question">Question</label>
+        <input class="input" id="p-question" maxlength="200" required>
+        <div class="err"></div>
+      </div>
+      <div class="field" data-field="description">
+        <label class="lbl" for="p-desc">Description <span class="muted">(optional)</span></label>
+        <textarea class="input" id="p-desc" maxlength="1000"></textarea>
+        <div class="err"></div>
+      </div>
+      <div class="field" data-field="options">
+        <span class="lbl">Options</span>
+        <div id="p-options"></div>
+        <button class="btn btn-secondary btn-sm" type="button" id="add-option">Add option</button>
+        <div class="hint">2 to 10 options. Options that already have votes cannot be removed.</div>
+        <div class="err"></div>
+      </div>
+      <div class="field" data-field="closesAt">
+        <label class="lbl" for="p-closes">Closing date and time</label>
+        <input class="input" id="p-closes" type="datetime-local" required>
+        <div class="hint" id="p-closes-hint">Voting stops automatically at this time.</div>
+        <div class="err"></div>
+      </div>
+    </div>
+    <div class="dlg-foot">
+      <button class="btn btn-secondary" type="button" id="p-cancel">Cancel</button>
+      <button class="btn" type="submit" id="p-save">Create poll</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="confirm-dialog" aria-labelledby="confirm-title">
+  <div class="dlg-body">
+    <h2 id="confirm-title">Are you sure?</h2>
+    <p id="confirm-text" class="muted"></p>
+  </div>
+  <div class="dlg-foot">
+    <button class="btn btn-secondary" type="button" id="confirm-cancel">Cancel</button>
+    <button class="btn btn-danger" type="button" id="confirm-ok">Confirm</button>
+  </div>
+</dialog>
+<footer class="site-footer"><div class="container"><span>Ballot &middot; Online Voting &amp; Polling Platform</span><span>One account, one vote per poll.</span></div></footer>
+<div id="toasts" class="toasts" aria-live="polite"></div>
+<script src="/js/api.js"></script>
+<script src="/js/admin.js"></script>
+</body>
+</html>
